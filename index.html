@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Bagian-Bagian Komputer/Laptop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .component-hover:hover {
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .water-flow-4gb {
+            animation: waterFlow 3s infinite linear;
+        }
+        .water-flow-8gb {
+            animation: waterFlow 2s infinite linear;
+        }
+        .water-flow-16gb {
+            animation: waterFlow 1.5s infinite linear;
+        }
+        .water-flow-32gb {
+            animation: waterFlow 1s infinite linear;
+        }
+        @keyframes waterFlow {
+            0% { transform: translateX(-100%); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(300px); opacity: 0; }
+        }
+        .pipe-container {
+            background: linear-gradient(90deg, #374151, #4b5563, #374151);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .simulation-screen {
+            background: linear-gradient(45deg, #1e293b, #334155);
+            border: 2px solid #475569;
+            overflow: hidden;
+            position: relative;
+        }
+        .flipbook-page {
+            transition: all 0.1s ease;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 min-h-screen text-white">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-4xl font-bold text-center mb-8 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+            🖥️ Simulasi Bagian-Bagian Komputer/Laptop
+        </h1>
+        
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Laptop Visual -->
+            <div class="bg-gray-800 rounded-2xl p-8 shadow-2xl">
+                <h2 class="text-2xl font-semibold mb-6 text-center">Klik Bagian untuk Mempelajari</h2>
+                
+                <!-- Laptop SVG -->
+                <div class="relative mx-auto" style="width: 400px; height: 300px;">
+                    <svg viewBox="0 0 400 300" class="w-full h-full">
+                        <!-- Laptop Base -->
+                        <rect x="20" y="180" width="360" height="100" rx="10" fill="#2d3748" stroke="#4a5568" stroke-width="2"/>
+                        
+                        <!-- Screen -->
+                        <rect x="60" y="20" width="280" height="170" rx="8" fill="#1a202c" stroke="#4a5568" stroke-width="2" 
+                              class="component-hover cursor-pointer" onclick="showComponent('screen')" id="screen-part"/>
+                        
+                        <!-- Screen Display -->
+                        <rect x="70" y="30" width="260" height="150" rx="4" fill="#000" class="cursor-pointer" onclick="showComponent('screen')"/>
+                        
+                        <!-- Keyboard Area -->
+                        <rect x="40" y="200" width="200" height="60" rx="4" fill="#374151" 
+                              class="component-hover cursor-pointer" onclick="showComponent('keyboard')" id="keyboard-part"/>
+                        
+                        <!-- Trackpad -->
+                        <rect x="260" y="210" width="80" height="40" rx="4" fill="#4b5563" 
+                              class="component-hover cursor-pointer" onclick="showComponent('trackpad')" id="trackpad-part"/>
+                        
+                        <!-- CPU Area (hidden inside) -->
+                        <circle cx="150" cy="230" r="15" fill="#ef4444" opacity="0.8" 
+                                class="component-hover cursor-pointer pulse-animation" onclick="showComponent('cpu')" id="cpu-part"/>
+                        <text x="150" y="235" text-anchor="middle" fill="white" font-size="10">CPU</text>
+                        
+                        <!-- RAM Area -->
+                        <rect x="180" y="220" width="40" height="8" fill="#10b981" 
+                              class="component-hover cursor-pointer" onclick="showComponent('ram')" id="ram-part"/>
+                        <text x="200" y="245" text-anchor="middle" fill="white" font-size="8">RAM</text>
+                        
+                        <!-- Storage -->
+                        <rect x="100" y="250" width="30" height="15" fill="#8b5cf6" 
+                              class="component-hover cursor-pointer" onclick="showComponent('storage')" id="storage-part"/>
+                        <text x="115" y="275" text-anchor="middle" fill="white" font-size="8">SSD</text>
+                        
+                        <!-- Battery -->
+                        <rect x="250" y="250" width="60" height="20" fill="#f59e0b" 
+                              class="component-hover cursor-pointer" onclick="showComponent('battery')" id="battery-part"/>
+                        <text x="280" y="285" text-anchor="middle" fill="white" font-size="8">Battery</text>
+                        
+                        <!-- Speaker (left and right) -->
+                        <rect x="30" y="185" width="15" height="8" fill="#f97316" 
+                              class="component-hover cursor-pointer" onclick="showComponent('speaker')" id="speaker-part"/>
+                        <rect x="355" y="185" width="15" height="8" fill="#f97316" 
+                              class="component-hover cursor-pointer" onclick="showComponent('speaker')"/>
+                        <text x="37" y="178" text-anchor="middle" fill="white" font-size="6">🔊</text>
+                        <text x="362" y="178" text-anchor="middle" fill="white" font-size="6">🔊</text>
+                        
+                        <!-- Camera -->
+                        <circle cx="200" cy="35" r="6" fill="#1f2937" 
+                                class="component-hover cursor-pointer" onclick="showComponent('camera')" id="camera-part"/>
+                        <circle cx="200" cy="35" r="3" fill="#059669"/>
+                        <text x="200" y="50" text-anchor="middle" fill="white" font-size="6">📷</text>
+                        
+                        <!-- Microphone -->
+                        <circle cx="220" cy="35" r="3" fill="#dc2626" 
+                                class="component-hover cursor-pointer" onclick="showComponent('microphone')" id="microphone-part"/>
+                        <text x="220" y="50" text-anchor="middle" fill="white" font-size="6">🎤</text>
+                        
+                        <!-- WiFi Card (internal) -->
+                        <rect x="320" y="240" width="25" height="12" fill="#3b82f6" 
+                              class="component-hover cursor-pointer" onclick="showComponent('wifi')" id="wifi-part"/>
+                        <text x="332" y="265" text-anchor="middle" fill="white" font-size="7">📶</text>
+                        
+                        <!-- Bluetooth Card (internal) -->
+                        <rect x="290" y="240" width="25" height="12" fill="#6366f1" 
+                              class="component-hover cursor-pointer" onclick="showComponent('bluetooth')" id="bluetooth-part"/>
+                        <text x="302" y="265" text-anchor="middle" fill="white" font-size="7">📱</text>
+                        
+                        <!-- Ports -->
+                        <rect x="10" y="200" width="8" height="15" fill="#6b7280" 
+                              class="component-hover cursor-pointer" onclick="showComponent('ports')" id="ports-part"/>
+                        <rect x="382" y="200" width="8" height="15" fill="#6b7280" 
+                              class="component-hover cursor-pointer" onclick="showComponent('ports')"/>
+                    </svg>
+                </div>
+                
+                <p class="text-center text-gray-400 mt-4">Klik pada bagian berwarna untuk mempelajari fungsinya</p>
+            </div>
+            
+            <!-- Information Panel -->
+            <div class="bg-gray-800 rounded-2xl p-8 shadow-2xl">
+                <div id="info-panel">
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">💻</div>
+                        <h3 class="text-2xl font-semibold mb-4">Selamat Datang!</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            Klik pada bagian-bagian laptop di sebelah kiri untuk mempelajari fungsi dan cara kerja setiap komponen. 
+                            Simulasi ini akan membantu Anda memahami anatomi komputer/laptop dengan cara yang interaktif.
+                        </p>
+                        <div class="mt-6 p-4 bg-blue-900 rounded-lg">
+                            <p class="text-sm text-blue-200">
+                                💡 <strong>Tips:</strong> Perhatikan bagian yang berkedip atau berwarna cerah - itu menandakan komponen yang bisa diklik!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hardware Categories -->
+        <div class="mt-12 bg-gray-800 rounded-2xl p-8 shadow-2xl">
+            <h2 class="text-3xl font-bold text-center mb-8 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
+                📋 Kategorisasi Hardware Komputer/Laptop
+            </h2>
+            
+            <div class="grid lg:grid-cols-2 xl:grid-cols-4 gap-6">
+                <!-- Perangkat Input -->
+                <div class="bg-gradient-to-br from-green-900 to-green-800 rounded-xl p-6 border border-green-500 border-opacity-30">
+                    <div class="text-center mb-4">
+                        <div class="text-4xl mb-2">📥</div>
+                        <h3 class="text-xl font-bold text-green-300">Perangkat Input</h3>
+                        <p class="text-sm text-green-200 mt-2">Memasukkan data ke sistem</p>
+                    </div>
+                    <div class="space-y-3">
+                        <button onclick="showComponent('keyboard')" class="w-full bg-green-700 hover:bg-green-600 px-3 py-2 rounded-lg transition-colors text-sm">
+                            ⌨️ Keyboard
+                        </button>
+                        <button onclick="showComponent('trackpad')" class="w-full bg-green-700 hover:bg-green-600 px-3 py-2 rounded-lg transition-colors text-sm">
+                            🖱️ Trackpad
+                        </button>
+                        <button onclick="showComponent('camera')" class="w-full bg-green-700 hover:bg-green-600 px-3 py-2 rounded-lg transition-colors text-sm">
+                            📷 Kamera
+                        </button>
+                        <button onclick="showComponent('microphone')" class="w-full bg-green-700 hover:bg-green-600 px-3 py-2 rounded-lg transition-colors text-sm">
+                            🎤 Mikrofon
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Perangkat Output -->
+                <div class="bg-gradient-to-br from-blue-900 to-blue-800 rounded-xl p-6 border border-blue-500 border-opacity-30">
+                    <div class="text-center mb-4">
+                        <div class="text-4xl mb-2">📤</div>
+                        <h3 class="text-xl font-bold text-blue-300">Perangkat Output</h3>
+                        <p class="text-sm text-blue-200 mt-2">Menampilkan hasil data</p>
+                    </div>
+                    <div class="space-y-3">
+                        <button onclick="showComponent('screen')" class="w-full bg-blue-700 hover:bg-blue-600 px-3 py-2 rounded-lg transition-colors text-sm">
+                            🖥️ Layar/Display
+                        </button>
+                        <button onclick="showComponent('speaker')" class="w-full bg-blue-700 hover:bg-blue-600 px-3 py-2 rounded-lg transition-colors text-sm">
+                            🔊 Speaker
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Perangkat Proses -->
+                <div class="bg-gradient-to-br from-red-900 to-red-800 rounded-xl p-6 border border-red-500 border-opacity-30">
+                    <div class="text-center mb-4">
+                        <div class="text-4xl mb-2">⚙️</div>
+                        <h3 class="text-xl font-bold text-red-300">Perangkat Proses</h3>
+                        <p class="text-sm text-red-200 mt-2">Mengolah & memproses data</p>
+                    </div>
+                    <div class="space-y-3">
+                        <button onclick="showComponent('cpu')" class="w-full bg-red-700 hover:bg-red-600 px-3 py-2 rounded-lg transition-colors text-sm">
+                            🔥 CPU/Processor
+                        </button>
+                        <button onclick="showComponent('ram')" class="w-full bg-red-700 hover:bg-red-600 px-3 py-2 rounded-lg transition-colors text-sm">
+                            ⚡ RAM/Memory
+                        </button>
+                        <button onclick="showComponent('wifi')" class="w-full bg-red-700 hover:bg-red-600 px-3 py-2 rounded-lg transition-colors text-sm">
+                            📶 WiFi Card
+                        </button>
+                        <button onclick="showComponent('bluetooth')" class="w-full bg-red-700 hover:bg-red-600 px-3 py-2 rounded-lg transition-colors text-sm">
+                            📱 Bluetooth Card
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Perangkat Penyimpanan -->
+                <div class="bg-gradient-to-br from-purple-900 to-purple-800 rounded-xl p-6 border border-purple-500 border-opacity-30">
+                    <div class="text-center mb-4">
+                        <div class="text-4xl mb-2">💾</div>
+                        <h3 class="text-xl font-bold text-purple-300">Perangkat Penyimpanan</h3>
+                        <p class="text-sm text-purple-200 mt-2">Menyimpan data & energi</p>
+                    </div>
+                    <div class="space-y-3">
+                        <button onclick="showComponent('storage')" class="w-full bg-purple-700 hover:bg-purple-600 px-3 py-2 rounded-lg transition-colors text-sm">
+                            💾 Storage/SSD
+                        </button>
+                        <button onclick="showComponent('battery')" class="w-full bg-purple-700 hover:bg-purple-600 px-3 py-2 rounded-lg transition-colors text-sm">
+                            🔋 Baterai
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Explanation -->
+            <div class="mt-8 grid md:grid-cols-2 gap-6">
+                <div class="bg-gray-700 rounded-xl p-6">
+                    <h4 class="text-lg font-semibold mb-3 text-cyan-300">💡 Penjelasan Kategori:</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><strong class="text-green-400">Input:</strong> Perangkat untuk memasukkan data/perintah</li>
+                        <li><strong class="text-blue-400">Output:</strong> Perangkat untuk menampilkan hasil</li>
+                        <li><strong class="text-red-400">Proses:</strong> Perangkat untuk mengolah data</li>
+                        <li><strong class="text-purple-400">Penyimpanan:</strong> Perangkat untuk menyimpan data/energi</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-700 rounded-xl p-6">
+                    <h4 class="text-lg font-semibold mb-3 text-cyan-300">🔄 Alur Kerja Sistem:</h4>
+                    <div class="text-sm text-gray-300">
+                        <div class="flex items-center mb-2">
+                            <span class="text-green-400 mr-2">1. INPUT</span>
+                            <span>→ Data masuk melalui keyboard, mouse, dll</span>
+                        </div>
+                        <div class="flex items-center mb-2">
+                            <span class="text-red-400 mr-2">2. PROSES</span>
+                            <span>→ CPU & RAM mengolah data</span>
+                        </div>
+                        <div class="flex items-center mb-2">
+                            <span class="text-purple-400 mr-2">3. SIMPAN</span>
+                            <span>→ Data disimpan di storage</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-blue-400 mr-2">4. OUTPUT</span>
+                            <span>→ Hasil ditampilkan di layar/speaker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Access Buttons -->
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+            <button onclick="resetView()" class="bg-gray-600 hover:bg-gray-700 px-6 py-3 rounded-lg transition-colors font-semibold">
+                🔄 Reset ke Overview
+            </button>
+            <button onclick="showAllCategories()" class="bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-700 hover:to-purple-700 px-6 py-3 rounded-lg transition-colors font-semibold">
+                📋 Lihat Semua Kategori
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const components = {
+            cpu: {
+                title: "🔥 CPU (Central Processing Unit)",
+                description: "CPU adalah 'otak' komputer yang memproses semua instruksi dan perhitungan.",
+                details: [
+                    "• Mengeksekusi program dan aplikasi",
+                    "• Melakukan perhitungan matematika dan logika",
+                    "• Mengontrol semua komponen lainnya",
+                    "• Kecepatan diukur dalam GHz (Gigahertz)",
+                    "• Contoh: Intel Core i5, AMD Ryzen 5"
+                ],
+                color: "red"
+            },
+            ram: {
+                title: "⚡ RAM (Random Access Memory)",
+                description: "RAM adalah memori sementara yang menyimpan data yang sedang digunakan.",
+                details: [
+                    "• Menyimpan data program yang sedang berjalan",
+                    "• Akses data sangat cepat dibanding storage",
+                    "• Data hilang saat komputer dimatikan",
+                    "• Kapasitas umum: 4GB, 8GB, 16GB, 32GB",
+                    "• Semakin besar RAM, semakin lancar multitasking"
+                ],
+                color: "green",
+                hasSimulation: true
+            },
+            storage: {
+                title: "💾 Storage (SSD/HDD)",
+                description: "Storage menyimpan semua data, program, dan sistem operasi secara permanen.",
+                details: [
+                    "• SSD (Solid State Drive) - lebih cepat, tahan lama",
+                    "• HDD (Hard Disk Drive) - lebih murah, kapasitas besar",
+                    "• Menyimpan sistem operasi (Windows, macOS, Linux)",
+                    "• Menyimpan aplikasi, dokumen, foto, video",
+                    "• Kapasitas umum: 256GB, 512GB, 1TB, 2TB"
+                ],
+                color: "purple"
+            },
+            screen: {
+                title: "🖥️ Layar/Display",
+                description: "Layar menampilkan output visual dari semua proses komputer.",
+                details: [
+                    "• LCD, LED, atau OLED technology",
+                    "• Resolusi umum: HD (1366x768), Full HD (1920x1080), 4K",
+                    "• Ukuran diagonal: 13\", 14\", 15.6\", 17\"",
+                    "• Refresh rate: 15Hz, 30Hz, 60Hz, 120Hz",
+                    "• Brightness diukur dalam nits"
+                ],
+                color: "blue",
+                hasSimulation: true
+            },
+            keyboard: {
+                title: "⌨️ Keyboard",
+                description: "Keyboard adalah perangkat input utama untuk mengetik dan memberikan perintah.",
+                details: [
+                    "• Layout QWERTY paling umum digunakan",
+                    "• Mechanical vs Membrane switches",
+                    "• Backlight untuk penggunaan dalam gelap",
+                    "• Function keys (F1-F12) untuk shortcut",
+                    "• Numeric keypad pada laptop besar"
+                ],
+                color: "gray"
+            },
+            trackpad: {
+                title: "🖱️ Trackpad/Touchpad",
+                description: "Trackpad menggantikan mouse untuk navigasi dan kontrol kursor.",
+                details: [
+                    "• Multi-touch gestures (scroll, zoom, swipe)",
+                    "• Left/right click functionality",
+                    "• Precision touchpad dengan Windows drivers",
+                    "• Glass atau plastic surface",
+                    "• Dapat dinonaktifkan saat menggunakan mouse eksternal"
+                ],
+                color: "indigo"
+            },
+            battery: {
+                title: "🔋 Baterai",
+                description: "Baterai menyediakan daya portabel untuk laptop saat tidak terhubung ke listrik.",
+                details: [
+                    "• Lithium-ion (Li-ion) technology",
+                    "• Kapasitas diukur dalam Wh (Watt-hour)",
+                    "• Battery life: 4-12 jam tergantung usage",
+                    "• Charging cycles: 300-500 sebelum degradasi",
+                    "• Fast charging dan USB-C Power Delivery"
+                ],
+                color: "yellow"
+            },
+            ports: {
+                title: "🔌 Ports/Koneksi",
+                description: "Ports memungkinkan koneksi dengan perangkat eksternal dan jaringan.",
+                details: [
+                    "• USB-A dan USB-C untuk perangkat eksternal",
+                    "• HDMI untuk monitor eksternal",
+                    "• Audio jack 3.5mm untuk headphone",
+                    "• Ethernet port untuk koneksi kabel",
+                    "• SD card reader untuk transfer foto"
+                ],
+                color: "gray"
+            },
+            speaker: {
+                title: "🔊 Speaker",
+                description: "Speaker mengubah sinyal audio digital menjadi suara yang dapat didengar.",
+                details: [
+                    "• Menghasilkan output audio dari sistem",
+                    "• Biasanya stereo (kiri dan kanan)",
+                    "• Teknologi: Dynamic driver, piezoelectric",
+                    "• Kualitas audio tergantung ukuran dan desain",
+                    "• Volume dapat dikontrol melalui software/hardware"
+                ],
+                color: "orange"
+            },
+            camera: {
+                title: "📷 Kamera/Webcam",
+                description: "Kamera menangkap gambar dan video untuk video call, foto, dan recording.",
+                details: [
+                    "• Resolusi umum: 720p, 1080p, 4K",
+                    "• Digunakan untuk video conference dan streaming",
+                    "• Autofocus dan low-light performance",
+                    "• Privacy shutter untuk keamanan",
+                    "• Terintegrasi dengan aplikasi video call"
+                ],
+                color: "green"
+            },
+            microphone: {
+                title: "🎤 Mikrofon",
+                description: "Mikrofon menangkap suara dan mengubahnya menjadi sinyal audio digital.",
+                details: [
+                    "• Menangkap input suara untuk recording",
+                    "• Noise cancellation untuk kualitas audio jernih",
+                    "• Omnidirectional atau directional pickup",
+                    "• Terintegrasi dengan kamera untuk video call",
+                    "• Dapat dimatikan untuk privacy"
+                ],
+                color: "red"
+            },
+            wifi: {
+                title: "📶 WiFi Card",
+                description: "WiFi card memungkinkan koneksi nirkabel ke internet dan jaringan lokal.",
+                details: [
+                    "• Standard: 802.11ac, 802.11ax (WiFi 6)",
+                    "• Frekuensi: 2.4GHz dan 5GHz dual-band",
+                    "• Kecepatan hingga gigabit per detik",
+                    "• Range tergantung pada router dan environment",
+                    "• Antenna terintegrasi dalam laptop"
+                ],
+                color: "blue"
+            },
+            bluetooth: {
+                title: "📱 Bluetooth Card",
+                description: "Bluetooth memungkinkan koneksi nirkabel jarak pendek dengan perangkat lain.",
+                details: [
+                    "• Versi: Bluetooth 4.0, 5.0, 5.2",
+                    "• Jangkauan: 10-30 meter tergantung versi",
+                    "• Koneksi ke mouse, keyboard, headphone, speaker",
+                    "• Low energy consumption untuk perangkat wearable",
+                    "• Dapat menghubungkan multiple devices bersamaan"
+                ],
+                color: "indigo"
+            }
+        };
+
+        // Stickman animation frames for walking cycle
+        const stickmanFrames = [
+            // Frame 1 - Standing
+            `<g stroke="#2d3748" stroke-width="2" fill="none">
+                <circle cx="30" cy="15" r="8"/>
+                <line x1="30" y1="23" x2="30" y2="50"/>
+                <line x1="30" y1="30" x2="20" y2="40"/>
+                <line x1="30" y1="30" x2="40" y2="40"/>
+                <line x1="30" y1="50" x2="20" y2="70"/>
+                <line x1="30" y1="50" x2="40" y2="70"/>
+            </g>`,
+            // Frame 2 - Left leg forward
+            `<g stroke="#2d3748" stroke-width="2" fill="none">
+                <circle cx="30" cy="15" r="8"/>
+                <line x1="30" y1="23" x2="30" y2="50"/>
+                <line x1="30" y1="30" x2="18" y2="38"/>
+                <line x1="30" y1="30" x2="42" y2="42"/>
+                <line x1="30" y1="50" x2="15" y2="68"/>
+                <line x1="30" y1="50" x2="42" y2="72"/>
+            </g>`,
+            // Frame 3 - Mid stride
+            `<g stroke="#2d3748" stroke-width="2" fill="none">
+                <circle cx="30" cy="15" r="8"/>
+                <line x1="30" y1="23" x2="30" y2="50"/>
+                <line x1="30" y1="30" x2="15" y2="35"/>
+                <line x1="30" y1="30" x2="45" y2="45"/>
+                <line x1="30" y1="50" x2="12" y2="65"/>
+                <line x1="30" y1="50" x2="45" y2="75"/>
+            </g>`,
+            // Frame 4 - Right leg forward
+            `<g stroke="#2d3748" stroke-width="2" fill="none">
+                <circle cx="30" cy="15" r="8"/>
+                <line x1="30" y1="23" x2="30" y2="50"/>
+                <line x1="30" y1="30" x2="42" y2="38"/>
+                <line x1="30" y1="30" x2="18" y2="42"/>
+                <line x1="30" y1="50" x2="45" y2="68"/>
+                <line x1="30" y1="50" x2="18" y2="72"/>
+            </g>`,
+            // Frame 5 - Standing again
+            `<g stroke="#2d3748" stroke-width="2" fill="none">
+                <circle cx="30" cy="15" r="8"/>
+                <line x1="30" y1="23" x2="30" y2="50"/>
+                <line x1="30" y1="30" x2="20" y2="40"/>
+                <line x1="30" y1="30" x2="40" y2="40"/>
+                <line x1="30" y1="50" x2="20" y2="70"/>
+                <line x1="30" y1="50" x2="40" y2="70"/>
+            </g>`,
+            // Frame 6 - Left leg back
+            `<g stroke="#2d3748" stroke-width="2" fill="none">
+                <circle cx="30" cy="15" r="8"/>
+                <line x1="30" y1="23" x2="30" y2="50"/>
+                <line x1="30" y1="30" x2="42" y2="38"/>
+                <line x1="30" y1="30" x2="18" y2="42"/>
+                <line x1="30" y1="50" x2="42" y2="68"/>
+                <line x1="30" y1="50" x2="15" y2="72"/>
+            </g>`,
+            // Frame 7 - Mid stride back
+            `<g stroke="#2d3748" stroke-width="2" fill="none">
+                <circle cx="30" cy="15" r="8"/>
+                <line x1="30" y1="23" x2="30" y2="50"/>
+                <line x1="30" y1="30" x2="45" y2="35"/>
+                <line x1="30" y1="30" x2="15" y2="45"/>
+                <line x1="30" y1="50" x2="48" y2="65"/>
+                <line x1="30" y1="50" x2="12" y2="75"/>
+            </g>`,
+            // Frame 8 - Right leg back
+            `<g stroke="#2d3748" stroke-width="2" fill="none">
+                <circle cx="30" cy="15" r="8"/>
+                <line x1="30" y1="23" x2="30" y2="50"/>
+                <line x1="30" y1="30" x2="18" y2="38"/>
+                <line x1="30" y1="30" x2="42" y2="42"/>
+                <line x1="30" y1="50" x2="18" y2="68"/>
+                <line x1="30" y1="50" x2="45" y2="72"/>
+            </g>`
+        ];
+
+        function showComponent(componentName) {
+            const component = components[componentName];
+            if (!component) return;
+
+            // Reset all highlights
+            document.querySelectorAll('.component-hover').forEach(el => {
+                el.style.filter = 'none';
+            });
+
+            // Highlight selected component
+            const element = document.getElementById(componentName + '-part');
+            if (element) {
+                element.style.filter = 'brightness(1.5) drop-shadow(0 0 10px currentColor)';
+            }
+
+            // Create simulation content for screen and RAM
+            let simulationContent = '';
+            if (component.hasSimulation && componentName === 'screen') {
+                simulationContent = `
+                    <div class="mt-6 bg-gray-900 rounded-xl p-6 border border-blue-500 border-opacity-30">
+                        <h4 class="text-xl font-semibold mb-4 text-blue-300">📖 Simulasi Refresh Rate - Flipbook Stickman</h4>
+                        <p class="text-gray-300 mb-4">Seperti animasi flipbook - semakin banyak frame per detik, semakin halus gerakan:</p>
+                        
+                        <div class="grid grid-cols-1 gap-4">
+                            <!-- 15 FPS Simulation -->
+                            <div class="bg-gray-800 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-red-400 font-semibold">15 FPS (Sangat Lambat)</span>
+                                    <button onclick="toggleFlipbook('15fps')" id="btn-15fps" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm">Start</button>
+                                </div>
+                                <div class="bg-amber-50 rounded-lg p-4 h-32 relative overflow-hidden border-4 border-amber-200" style="background: linear-gradient(to bottom, #fef3c7, #fde68a);">
+                                    <!-- Book pages effect -->
+                                    <div class="absolute right-0 top-0 w-2 h-full bg-gray-400 opacity-50"></div>
+                                    <div class="absolute right-1 top-1 w-1 h-28 bg-gray-300 opacity-30"></div>
+                                    <svg id="stickman-15fps" class="absolute bottom-4 left-4" width="60" height="80" viewBox="0 0 60 80">
+                                        ${stickmanFrames[0]}
+                                    </svg>
+                                    <div class="absolute top-2 left-2 text-xs text-gray-600">Halaman: <span id="page-15fps">1</span>/8</div>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-1">Seperti membalik halaman buku sangat lambat - gerakan tersendat</p>
+                            </div>
+                            
+                            <!-- 30 FPS Simulation -->
+                            <div class="bg-gray-800 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-yellow-400 font-semibold">30 FPS (Standard)</span>
+                                    <button onclick="toggleFlipbook('30fps')" id="btn-30fps" class="bg-yellow-600 hover:bg-yellow-700 px-3 py-1 rounded text-sm">Start</button>
+                                </div>
+                                <div class="bg-amber-50 rounded-lg p-4 h-32 relative overflow-hidden border-4 border-amber-200" style="background: linear-gradient(to bottom, #fef3c7, #fde68a);">
+                                    <div class="absolute right-0 top-0 w-2 h-full bg-gray-400 opacity-50"></div>
+                                    <div class="absolute right-1 top-1 w-1 h-28 bg-gray-300 opacity-30"></div>
+                                    <svg id="stickman-30fps" class="absolute bottom-4 left-4" width="60" height="80" viewBox="0 0 60 80">
+                                        ${stickmanFrames[0]}
+                                    </svg>
+                                    <div class="absolute top-2 left-2 text-xs text-gray-600">Halaman: <span id="page-30fps">1</span>/8</div>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-1">Membalik halaman dengan kecepatan normal - cukup lancar</p>
+                            </div>
+                            
+                            <!-- 60 FPS Simulation -->
+                            <div class="bg-gray-800 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-green-400 font-semibold">60 FPS (Halus)</span>
+                                    <button onclick="toggleFlipbook('60fps')" id="btn-60fps" class="bg-green-600 hover:bg-green-700 px-3 py-1 rounded text-sm">Start</button>
+                                </div>
+                                <div class="bg-amber-50 rounded-lg p-4 h-32 relative overflow-hidden border-4 border-amber-200" style="background: linear-gradient(to bottom, #fef3c7, #fde68a);">
+                                    <div class="absolute right-0 top-0 w-2 h-full bg-gray-400 opacity-50"></div>
+                                    <div class="absolute right-1 top-1 w-1 h-28 bg-gray-300 opacity-30"></div>
+                                    <svg id="stickman-60fps" class="absolute bottom-4 left-4" width="60" height="80" viewBox="0 0 60 80">
+                                        ${stickmanFrames[0]}
+                                    </svg>
+                                    <div class="absolute top-2 left-2 text-xs text-gray-600">Halaman: <span id="page-60fps">1</span>/8</div>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-1">Membalik halaman sangat cepat - gerakan sangat halus</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 p-3 bg-blue-900 bg-opacity-50 rounded-lg">
+                            <p class="text-sm text-blue-200">
+                                💡 <strong>Analogi:</strong> Refresh rate seperti flipbook - semakin cepat membalik halaman, semakin halus animasi yang terlihat!
+                            </p>
+                        </div>
+                    </div>
+                `;
+            } else if (component.hasSimulation && componentName === 'ram') {
+                simulationContent = `
+                    <div class="mt-6 bg-gray-900 rounded-xl p-6 border border-green-500 border-opacity-30">
+                        <h4 class="text-xl font-semibold mb-4 text-green-300">💧 Simulasi Aliran Data RAM</h4>
+                        <p class="text-gray-300 mb-4">Lihat bagaimana kapasitas RAM mempengaruhi kecepatan pemrosesan data:</p>
+                        
+                        <div class="grid grid-cols-1 gap-4">
+                            <!-- 4GB RAM Simulation -->
+                            <div class="bg-gray-800 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-red-400 font-semibold">4GB RAM (Basic)</span>
+                                    <button onclick="toggleRAMAnimation('4gb')" id="btn-ram-4gb" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm">Start</button>
+                                </div>
+                                <div class="pipe-container h-8 relative" style="height: 20px;">
+                                    <div id="water-4gb" class="absolute top-0 left-0 h-full w-16 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full opacity-80"></div>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-1">Pipa kecil - data mengalir lambat, sering bottleneck</p>
+                            </div>
+                            
+                            <!-- 8GB RAM Simulation -->
+                            <div class="bg-gray-800 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-yellow-400 font-semibold">8GB RAM (Standard)</span>
+                                    <button onclick="toggleRAMAnimation('8gb')" id="btn-ram-8gb" class="bg-yellow-600 hover:bg-yellow-700 px-3 py-1 rounded text-sm">Start</button>
+                                </div>
+                                <div class="pipe-container h-8 relative" style="height: 28px;">
+                                    <div id="water-8gb" class="absolute top-0 left-0 h-full w-20 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full opacity-80"></div>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-1">Pipa sedang - data mengalir cukup lancar untuk multitasking</p>
+                            </div>
+                            
+                            <!-- 16GB RAM Simulation -->
+                            <div class="bg-gray-800 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-green-400 font-semibold">16GB RAM (Gaming)</span>
+                                    <button onclick="toggleRAMAnimation('16gb')" id="btn-ram-16gb" class="bg-green-600 hover:bg-green-700 px-3 py-1 rounded text-sm">Start</button>
+                                </div>
+                                <div class="pipe-container h-8 relative" style="height: 36px;">
+                                    <div id="water-16gb" class="absolute top-0 left-0 h-full w-24 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full opacity-80"></div>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-1">Pipa besar - data mengalir cepat, ideal untuk gaming dan editing</p>
+                            </div>
+                            
+                            <!-- 32GB RAM Simulation -->
+                            <div class="bg-gray-800 rounded-lg p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-purple-400 font-semibold">32GB RAM (Professional)</span>
+                                    <button onclick="toggleRAMAnimation('32gb')" id="btn-ram-32gb" class="bg-purple-600 hover:bg-purple-700 px-3 py-1 rounded text-sm">Start</button>
+                                </div>
+                                <div class="pipe-container h-8 relative" style="height: 44px;">
+                                    <div id="water-32gb" class="absolute top-0 left-0 h-full w-28 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full opacity-80"></div>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-1">Pipa sangat besar - data mengalir sangat cepat, untuk workstation</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 p-3 bg-green-900 bg-opacity-50 rounded-lg">
+                            <p class="text-sm text-green-200">
+                                💡 <strong>Analogi:</strong> RAM seperti pipa air - semakin besar pipa, semakin banyak air (data) yang bisa mengalir dalam waktu bersamaan.
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Update info panel
+            const infoPanel = document.getElementById('info-panel');
+            infoPanel.innerHTML = `
+                <div class="slide-in">
+                    <div class="text-center mb-6">
+                        <h3 class="text-3xl font-bold mb-4 text-${component.color}-400">${component.title}</h3>
+                        <p class="text-lg text-gray-300 leading-relaxed">${component.description}</p>
+                    </div>
+                    
+                    <div class="bg-${component.color}-900 bg-opacity-30 rounded-xl p-6 border border-${component.color}-500 border-opacity-30">
+                        <h4 class="text-xl font-semibold mb-4 text-${component.color}-300">Detail & Fungsi:</h4>
+                        <ul class="space-y-2 text-gray-300">
+                            ${component.details.map(detail => `<li class="leading-relaxed">${detail}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    ${simulationContent}
+                    
+                    <div class="mt-6 text-center">
+                        <button onclick="resetView()" class="bg-${component.color}-600 hover:bg-${component.color}-700 px-6 py-3 rounded-lg transition-colors font-semibold">
+                            ← Kembali ke Overview
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function resetView() {
+            // Stop all animations
+            stopAllAnimations();
+            
+            // Reset all highlights
+            document.querySelectorAll('.component-hover').forEach(el => {
+                el.style.filter = 'none';
+            });
+
+            // Reset info panel
+            const infoPanel = document.getElementById('info-panel');
+            infoPanel.innerHTML = `
+                <div class="text-center slide-in">
+                    <div class="text-6xl mb-4">💻</div>
+                    <h3 class="text-2xl font-semibold mb-4">Selamat Datang!</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Klik pada bagian-bagian laptop di sebelah kiri untuk mempelajari fungsi dan cara kerja setiap komponen. 
+                        Simulasi ini akan membantu Anda memahami anatomi komputer/laptop dengan cara yang interaktif.
+                    </p>
+                    <div class="mt-6 p-4 bg-blue-900 rounded-lg">
+                        <p class="text-sm text-blue-200">
+                            💡 <strong>Tips:</strong> Perhatikan bagian yang berkedip atau berwarna cerah - itu menandakan komponen yang bisa diklik!
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Animation control for flipbook simulation
+        let flipbookStates = {
+            '15fps': false,
+            '30fps': false,
+            '60fps': false
+        };
+        
+        let flipbookIntervals = {};
+
+        // Animation control for RAM simulation
+        let ramAnimationStates = {
+            '4gb': false,
+            '8gb': false,
+            '16gb': false,
+            '32gb': false
+        };
+
+        function toggleFlipbook(fps) {
+            const stickman = document.getElementById(`stickman-${fps}`);
+            const btn = document.getElementById(`btn-${fps}`);
+            const pageCounter = document.getElementById(`page-${fps}`);
+            
+            if (!stickman || !btn || !pageCounter) return;
+            
+            if (flipbookStates[fps]) {
+                // Stop animation
+                clearInterval(flipbookIntervals[fps]);
+                btn.textContent = 'Start';
+                btn.classList.remove('bg-gray-600');
+                flipbookStates[fps] = false;
+            } else {
+                // Start animation
+                let currentFrame = 0;
+                const frameRate = fps === '15fps' ? 533 : fps === '30fps' ? 267 : 133; // milliseconds per frame
+                
+                flipbookIntervals[fps] = setInterval(() => {
+                    stickman.innerHTML = stickmanFrames[currentFrame];
+                    pageCounter.textContent = currentFrame + 1;
+                    currentFrame = (currentFrame + 1) % stickmanFrames.length;
+                }, frameRate);
+                
+                btn.textContent = 'Stop';
+                btn.classList.add('bg-gray-600');
+                flipbookStates[fps] = true;
+            }
+        }
+
+        function toggleRAMAnimation(capacity) {
+            const water = document.getElementById(`water-${capacity}`);
+            const btn = document.getElementById(`btn-ram-${capacity}`);
+            
+            if (!water || !btn) return;
+            
+            if (ramAnimationStates[capacity]) {
+                // Stop animation
+                water.classList.remove(`water-flow-${capacity}`);
+                btn.textContent = 'Start';
+                btn.classList.remove('bg-gray-600');
+                ramAnimationStates[capacity] = false;
+                
+                // Reset position
+                setTimeout(() => {
+                    water.style.transform = 'translateX(0)';
+                }, 50);
+            } else {
+                // Start animation
+                water.classList.add(`water-flow-${capacity}`);
+                btn.textContent = 'Stop';
+                btn.classList.add('bg-gray-600');
+                ramAnimationStates[capacity] = true;
+            }
+        }
+
+        function stopAllAnimations() {
+            Object.keys(flipbookStates).forEach(fps => {
+                if (flipbookStates[fps]) {
+                    toggleFlipbook(fps);
+                }
+            });
+            Object.keys(ramAnimationStates).forEach(capacity => {
+                if (ramAnimationStates[capacity]) {
+                    toggleRAMAnimation(capacity);
+                }
+            });
+        }
+
+        function showAllCategories() {
+            // Stop all animations
+            stopAllAnimations();
+            
+            // Reset all highlights
+            document.querySelectorAll('.component-hover').forEach(el => {
+                el.style.filter = 'none';
+            });
+
+            // Show category overview
+            const infoPanel = document.getElementById('info-panel');
+            infoPanel.innerHTML = `
+                <div class="slide-in">
+                    <div class="text-center mb-6">
+                        <div class="text-6xl mb-4">📋</div>
+                        <h3 class="text-3xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Kategorisasi Hardware</h3>
+                        <p class="text-lg text-gray-300 leading-relaxed">
+                            Semua hardware komputer dapat dikategorikan berdasarkan fungsi utamanya dalam sistem.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Input Devices -->
+                        <div class="bg-green-900 bg-opacity-30 rounded-xl p-6 border border-green-500 border-opacity-30">
+                            <h4 class="text-xl font-semibold mb-4 text-green-300 flex items-center">
+                                📥 Perangkat Input
+                            </h4>
+                            <p class="text-gray-300 mb-4">Perangkat yang digunakan untuk memasukkan data atau perintah ke dalam sistem komputer.</p>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-center"><span class="text-green-400 mr-2">•</span> Keyboard - mengetik teks dan perintah</li>
+                                <li class="flex items-center"><span class="text-green-400 mr-2">•</span> Trackpad - mengontrol kursor dan navigasi</li>
+                                <li class="flex items-center"><span class="text-green-400 mr-2">•</span> Kamera - menangkap gambar dan video</li>
+                                <li class="flex items-center"><span class="text-green-400 mr-2">•</span> Mikrofon - merekam suara dan audio</li>
+                            </ul>
+                        </div>
+
+                        <!-- Output Devices -->
+                        <div class="bg-blue-900 bg-opacity-30 rounded-xl p-6 border border-blue-500 border-opacity-30">
+                            <h4 class="text-xl font-semibold mb-4 text-blue-300 flex items-center">
+                                📤 Perangkat Output
+                            </h4>
+                            <p class="text-gray-300 mb-4">Perangkat yang menampilkan atau menghasilkan hasil dari pemrosesan data.</p>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-center"><span class="text-blue-400 mr-2">•</span> Layar/Display - menampilkan gambar dan teks</li>
+                                <li class="flex items-center"><span class="text-blue-400 mr-2">•</span> Speaker - menghasilkan suara dan audio</li>
+                            </ul>
+                        </div>
+
+                        <!-- Processing Devices -->
+                        <div class="bg-red-900 bg-opacity-30 rounded-xl p-6 border border-red-500 border-opacity-30">
+                            <h4 class="text-xl font-semibold mb-4 text-red-300 flex items-center">
+                                ⚙️ Perangkat Proses
+                            </h4>
+                            <p class="text-gray-300 mb-4">Perangkat yang mengolah, memproses, dan mengelola data dalam sistem.</p>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-center"><span class="text-red-400 mr-2">•</span> CPU - memproses instruksi dan perhitungan</li>
+                                <li class="flex items-center"><span class="text-red-400 mr-2">•</span> RAM - menyimpan data sementara untuk proses</li>
+                                <li class="flex items-center"><span class="text-red-400 mr-2">•</span> WiFi Card - memproses komunikasi nirkabel</li>
+                                <li class="flex items-center"><span class="text-red-400 mr-2">•</span> Bluetooth Card - mengelola koneksi Bluetooth</li>
+                            </ul>
+                        </div>
+
+                        <!-- Storage Devices -->
+                        <div class="bg-purple-900 bg-opacity-30 rounded-xl p-6 border border-purple-500 border-opacity-30">
+                            <h4 class="text-xl font-semibold mb-4 text-purple-300 flex items-center">
+                                💾 Perangkat Penyimpanan
+                            </h4>
+                            <p class="text-gray-300 mb-4">Perangkat yang menyimpan data, program, dan energi untuk sistem.</p>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-center"><span class="text-purple-400 mr-2">•</span> Storage/SSD - menyimpan data permanen</li>
+                                <li class="flex items-center"><span class="text-purple-400 mr-2">•</span> Baterai - menyimpan energi listrik</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 bg-gradient-to-r from-cyan-900 to-purple-900 bg-opacity-50 rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                        <h4 class="text-xl font-semibold mb-4 text-cyan-300">🔄 Alur Kerja Sistem Komputer</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+                            <div class="bg-green-800 bg-opacity-50 rounded-lg p-4">
+                                <div class="text-2xl mb-2">📥</div>
+                                <div class="text-green-300 font-semibold">1. INPUT</div>
+                                <div class="text-xs text-gray-300 mt-1">Data masuk</div>
+                            </div>
+                            <div class="bg-red-800 bg-opacity-50 rounded-lg p-4">
+                                <div class="text-2xl mb-2">⚙️</div>
+                                <div class="text-red-300 font-semibold">2. PROSES</div>
+                                <div class="text-xs text-gray-300 mt-1">Data diolah</div>
+                            </div>
+                            <div class="bg-purple-800 bg-opacity-50 rounded-lg p-4">
+                                <div class="text-2xl mb-2">💾</div>
+                                <div class="text-purple-300 font-semibold">3. SIMPAN</div>
+                                <div class="text-xs text-gray-300 mt-1">Data disimpan</div>
+                            </div>
+                            <div class="bg-blue-800 bg-opacity-50 rounded-lg p-4">
+                                <div class="text-2xl mb-2">📤</div>
+                                <div class="text-blue-300 font-semibold">4. OUTPUT</div>
+                                <div class="text-xs text-gray-300 mt-1">Hasil ditampilkan</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 text-center">
+                        <button onclick="resetView()" class="bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-700 hover:to-purple-700 px-6 py-3 rounded-lg transition-colors font-semibold">
+                            ← Kembali ke Overview
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Add hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const hoverElements = document.querySelectorAll('.component-hover');
+            hoverElements.forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    this.style.filter = 'brightness(1.2)';
+                });
+                element.addEventListener('mouseleave', function() {
+                    if (!this.style.filter.includes('drop-shadow')) {
+                        this.style.filter = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97fe06d1861ff8ec',t:'MTc1ODAwMTIwMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
